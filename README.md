@@ -28,7 +28,7 @@ Please verify these details and the dress-code wording against the couple's fina
 6. Copy the Web app URL. In `index.html`, replace the empty value in `const RSVP_ENDPOINT = '';` with that URL.
 7. Submit a test RSVP and confirm that a row appears in the `RSVP Responses` tab.
 
-Anyone with the deployed endpoint URL can submit a reply. Treat the linked spreadsheet as private and share it only with the people managing guest responses. The browser form uses a simple `text/plain` POST in `no-cors` mode to avoid a browser preflight. The browser cannot read the endpoint response, so verify each test submission directly in the Sheet before sharing the invitation.
+Anyone with the deployed endpoint URL can submit a reply. Treat the linked spreadsheet as private and share it only with the people managing guest responses. The browser form uses `no-cors` mode, so it cannot inspect the endpoint's response; confirm successful writes directly in the Sheet during testing.
 
 ## Publish with GitHub Pages
 
@@ -63,3 +63,10 @@ Then open `http://localhost:8000`.
 - Palette: Deep Mocha (`#4A2C2A`), Taupe Brown (`#8C7461`), Caramel (`#B5763A`), Warm Beige (`#DDCBB6`), and Soft Ivory (`#F3EDE1`).
 - Soft Ivory and pure white are reserved for the bride; avoid neon or overly bright colours.
 - Ceremony arrival 12:30 PM, ceremony 1:00 PM, reception 4:00 PM.
+
+
+## Latest design update
+- The opening hero cycles through TOP 1 to TOP 5 with a gentle crossfade.
+- Added the supplied monogram, names artwork, and full wedding logo.
+- Added the entourage section using the supplied ENTOURAGE.xlsx list.
+- Connected the RSVP form to the supplied Google Apps Script Web App URL.
