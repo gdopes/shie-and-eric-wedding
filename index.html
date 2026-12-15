@@ -76,12 +76,48 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(max-width:760px){.nav{padding:.7rem .8rem}.navlinks{border-radius:16px;left:.8rem;right:.8rem;padding:.75rem;background:#34241bf5}.navlinks a{border-radius:10px;padding:.65rem .8rem}.venue-grid{grid-template-columns:1fr}.venue-card>img{height:230px}}
 @media(prefers-reduced-motion:reduce){.hero-slides img{animation:none}.hero-slides img:first-child{opacity:1}}
 
+
+/* Refined wedding identity and entourage layout */
+.navbrand{gap:.7rem;min-width:0}
+.navbrand img{background:transparent!important;display:block;object-fit:contain;filter:none}
+.navbrand img:first-child{width:34px;height:40px}
+.navbrand img.nav-names{width:112px;height:38px;max-height:none}
+.hero-inner>img{background:transparent!important;box-shadow:none!important;border:0!important}
+.hero-monogram{width:clamp(78px,9vw,108px);max-height:112px;object-fit:contain;margin-bottom:.65rem}
+.hero-names{width:min(340px,72vw);max-height:82px;object-fit:contain;margin-bottom:.75rem}
+.entourage-section{background:#34241b}
+.entourage-intro{max-width:560px;margin:0 auto 1rem;color:#e4d6c3}
+.entourage-tabs{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap;padding:.42rem;background:#241811;border:1px solid #d9bb8540;border-radius:999px;margin:1.7rem auto 2.2rem}
+.entourage-tabs button{border:1px solid transparent;border-radius:999px;background:transparent;color:#f3e8d8;padding:.7rem 1.05rem;cursor:pointer;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;transition:background .22s,color .22s,border-color .22s,transform .22s}
+.entourage-tabs button:hover,.entourage-tabs button:focus-visible{border-color:#d9bb85;background:#59402d;color:#fff;transform:translateY(-2px);outline:none}
+.entourage-tabs button[aria-selected=true]{background:#d9bb85;color:#34241b;border-color:#d9bb85}
+.entourage-panel{max-width:940px}
+.entourage-grid,.sponsor-grid,.party-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.entourage-card,.sponsor-card,.party-card{background:linear-gradient(145deg,#443024,#38271d);border:1px solid #d9bb8545;border-radius:8px;padding:1.5rem 1.2rem;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.entourage-card:hover,.sponsor-card:hover,.party-card:hover{transform:translateY(-4px);border-color:#d9bb85a8;box-shadow:0 12px 28px #160e0980}
+.role-kicker,.sponsor-card>span,.individual-sponsors>span{display:block;color:#d9bb85;text-transform:uppercase;letter-spacing:.17em;font-size:.62rem;margin-bottom:.55rem}
+.entourage-card h3,.party-card h3{color:#e5c58f;font-size:1.35rem;margin-bottom:.8rem}
+.entourage-card p,.sponsor-card p,.party-card p{color:#f0e5d7;margin:.25rem 0}
+.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sponsor-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px}
+.sponsor-card p{font-family:var(--serif);font-size:1.12rem}
+.sponsor-card i{font-family:var(--serif);font-size:.9rem;color:#d9bb85;font-style:normal;margin:.05rem 0}
+.sponsor-card.solo{grid-column:1/-1;min-height:112px}
+.entourage-note{font-family:var(--serif);font-style:italic;color:#d9bb85;margin:0 auto 1.3rem}
+.individual-sponsors{margin:1.2rem auto 0;padding:1.3rem 1.5rem;border:1px solid #d9bb8540;border-radius:8px;max-width:780px;background:#2d1f17}
+.individual-sponsors p{color:#e4d6c3;line-height:1.9;margin:0}
+.party-groups{grid-template-columns:repeat(3,minmax(0,1fr))}
+.party-card{min-height:150px}
+.party-card.featured{background:linear-gradient(145deg,#5a4030,#443024)}
+.party-card p b{color:#d9bb85;font-weight:500}
+@media(max-width:760px){.party-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.entourage-tabs{display:flex;width:100%;border-radius:18px}.entourage-tabs button{flex:1 1 42%;}}
+@media(max-width:520px){.sponsor-grid,.entourage-grid,.party-groups{grid-template-columns:1fr}.sponsor-card.solo{grid-column:auto}.navbrand img.nav-names{width:90px}.hero-monogram{width:76px}.hero-names{width:min(300px,78vw)}}
 </style>
 </head>
 <body>
-<header class="nav" id="siteNav"><a class="navbrand" href="#home"><img src="assets/monogram.webp" alt=""><img class="nav-names" src="assets/names.webp" alt="Shie and Eric"></a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button><nav class="navlinks" id="navLinks"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">The details</a><a href="#dress">Dress code</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a></nav></header>
+<header class="nav" id="siteNav"><a class="navbrand" href="#home"><img src="assets/monogram.png" alt=""><img class="nav-names" src="assets/names.png" alt="Shie and Eric"></a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button><nav class="navlinks" id="navLinks"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">The details</a><a href="#dress">Dress code</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a></nav></header>
 <main>
-<section class="hero" id="home"><div class="hero-slides" aria-hidden="true"><img src="assets/top-1.webp" alt="" loading="eager"><img src="assets/top-2.webp" alt="" loading="lazy"><img src="assets/top-3.webp" alt="" loading="lazy"><img src="assets/top-4.webp" alt="" loading="lazy"><img src="assets/top-5.webp" alt="" loading="lazy"></div><div class="hero-inner"><img class="hero-monogram" src="assets/monogram.webp" alt="Shie and Eric monogram"><img class="hero-names" src="assets/names.webp" alt="Shie and Eric"><p class="eyebrow">Together with our families</p><h1>Shie <em>&amp;</em> Eric</h1><p>Seven years, one long distance, and a question asked at The Ruins. We would love you beside us for what comes next.</p><div class="hero-actions"><a class="btn primary" href="#rsvp">Reply to our invitation</a><a class="btn" href="#story">Read our story</a></div></div><a class="scrollcue" href="#countdown">SCROLL ↓</a></section>
+<section class="hero" id="home"><div class="hero-slides" aria-hidden="true"><img src="assets/top-1.webp" alt="" loading="eager"><img src="assets/top-2.webp" alt="" loading="lazy"><img src="assets/top-3.webp" alt="" loading="lazy"><img src="assets/top-4.webp" alt="" loading="lazy"><img src="assets/top-5.webp" alt="" loading="lazy"></div><div class="hero-inner"><img class="hero-monogram" src="assets/monogram.png" alt="Shie and Eric monogram"><img class="hero-names" src="assets/names.png" alt="Shie and Eric"><p class="eyebrow">Together with our families</p><h1>Shie <em>&amp;</em> Eric</h1><p>Seven years, one long distance, and a question asked at The Ruins. We would love you beside us for what comes next.</p><div class="hero-actions"><a class="btn primary" href="#rsvp">Reply to our invitation</a><a class="btn" href="#story">Read our story</a></div></div><a class="scrollcue" href="#countdown">SCROLL ↓</a></section>
 <section class="band dark center" id="countdown"><div class="wrap"><p class="eyebrow">The countdown</p><h2>Until we say “I do”</h2><div class="orn">❦</div><div class="countdown" aria-live="off"><div><b id="days">--</b><span>Days</span></div><div><b id="hours">--</b><span>Hours</span></div><div><b id="minutes">--</b><span>Minutes</span></div><div><b id="seconds">--</b><span>Seconds</span></div></div></div></section>
 <section class="band dark center" id="story"><div class="wrap"><p class="eyebrow">Our story</p><h2>Seven years, and still choosing each other</h2><div class="orn">❦</div><div class="story"><p class="quote">It began in an office in Makati: two desks, one transfer, and a laugh that carried across the room.</p><p>Eric’s laughter came first: cheerful, easy, impossible to ignore. Then came the care behind it, and somewhere between ordinary workdays at Generali, Shie stopped imagining her days without him.</p><p>For three years the miles stood between us, our nights measured in calls. Distance asked us to be patient, and we answered with trust, clearer, quieter, surer each time.</p><p>Then Bacolod. Then The Ruins, where the old walls keep their shadows. Eric knelt, Shie said yes, and seven years together finally found their name.</p><p>Seven years ago, an office. Today, a promise. We would be honoured to have you there when we say it out loud.</p></div></div></section>
 <section class="band cr2 center" id="gallery"><div class="wrap"><p class="eyebrow">A few moments</p><h2>Our little collection</h2><div class="orn">❦</div><div class="gallery" id="galleryGrid">
@@ -102,31 +138,45 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 </div><div class="gift-note"><p class="k">A note on gifts</p><p>Your presence is the greatest gift. Should you wish to bless us further, a monetary token is warmly appreciated.</p></div><div class="calendar"><p class="eyebrow">Save the date</p><p>Saturday · 30 January 2027 · 1:00 PM · Philippine time (UTC+8)</p><p><a class="btn primary" href="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&dates=20270130T050000Z%2F20270130T090000Z&ctz=Asia%2FManila&text=Shie+%26+Eric%E2%80%99s+Wedding&details=Ceremony+at+1%3A00+PM+Philippine+time.+Reception+follows+at+4%3A00+PM.&location=Our+Lady+of+Peace+and+Good+Voyage%2C+Batangas" target="_blank" rel="noopener noreferrer">Google Calendar</a> <a class="btn" href="assets/shie-and-eric-wedding.ics" download>Apple / Outlook (.ics)</a></p></div><ol class="timeline"><li>12:30 PM · Guest arrival</li><li>1:00 PM · Wedding ceremony</li><li>4:00 PM · Welcome remarks and reception</li></ol></div></section>
 <section class="band cr2 center" id="dress"><div class="wrap dress"><p class="eyebrow">A note on attire</p><h2>Dress code</h2><div class="orn">❦</div><p>Nature-inspired browns. Soft, elegant and effortlessly beautiful. Choose the shade that feels most like you.</p><div class="swatches"><span class="swatch"><i class="dot" style="background:#4A2C2A"></i>Deep Mocha</span><span class="swatch"><i class="dot" style="background:#8C7461"></i>Taupe Brown</span><span class="swatch"><i class="dot" style="background:#B5763A"></i>Caramel</span><span class="swatch"><i class="dot" style="background:#DDCBB6"></i>Warm Beige</span><span class="swatch"><i class="dot" style="background:#F3EDE1"></i>Soft Ivory</span></div><p class="form-note">Kindly leave Soft Ivory and pure white for the bride, and avoid neon or overly bright colours.</p></div></section>
 
-<section class="band dark center" id="entourage"><div class="wrap"><p class="eyebrow">With gratitude</p><h2>Our entourage</h2><div class="orn">❦</div>
+<section class="band dark center entourage-section" id="entourage"><div class="wrap"><p class="eyebrow">With gratitude</p><h2>Our entourage</h2><div class="orn">❦</div>
+<p class="entourage-intro">The family and friends who will stand beside us on our wedding day.</p>
 <div class="entourage-tabs" role="tablist" aria-label="Wedding entourage">
-<button type="button" role="tab" aria-selected="true" data-panel="parents">Parents</button>
-<button type="button" role="tab" aria-selected="false" data-panel="principal">Principal sponsors</button>
-<button type="button" role="tab" aria-selected="false" data-panel="secondary">Secondary sponsors</button>
-<button type="button" role="tab" aria-selected="false" data-panel="party">Wedding party</button>
+<button type="button" role="tab" aria-selected="true" aria-controls="parents" data-panel="parents">Parents</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="principal" data-panel="principal">Principal sponsors</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="secondary" data-panel="secondary">Secondary sponsors</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="party" data-panel="party">Wedding party</button>
 </div>
-<div class="entourage-panel active" id="parents" role="tabpanel"><div class="entourage-grid">
-<article class="entourage-card"><h3>Parents of the Groom</h3><p>Nariza J. Macanas</p><p>Cornelio Macanas</p></article>
-<article class="entourage-card"><h3>Parent of the Bride</h3><p>Arnold C. Doping</p></article>
+<div class="entourage-panel active" id="parents" role="tabpanel"><div class="entourage-grid parent-grid">
+<article class="entourage-card"><span class="role-kicker">Groom's family</span><h3>Parents of the Groom</h3><p>Nariza J. Macanas</p><p>Cornelio Macanas</p></article>
+<article class="entourage-card"><span class="role-kicker">Bride's family</span><h3>Parent of the Bride</h3><p>Arnold C. Doping</p></article>
 </div></div>
-<div class="entourage-panel" id="principal" role="tabpanel"><p><em>To stand as witnesses as we exchange our vows</em></p><ul class="entourage-list">
-<li>Mrs. Sonia L. Briones &amp; Mr. Angelito B. Lupac</li><li>Mrs. Jesusa Arriola &amp; Mr. Ranillio M. Arriola</li><li>Mrs. Florence Frecia &amp; Mr. Jonathan Frecia</li><li>Mrs. Melinda M. Commendador</li>
-</ul></div>
-<div class="entourage-panel" id="secondary" role="tabpanel"><ul class="entourage-list">
-<li>Mrs. Mila Bumagat &amp; Mr. Jonathan Bumagat</li><li>Mrs. Ma. Elenita Aprecio &amp; Mr. Patricio Castro</li><li>Mrs. Minerva Panes &amp; Mr. Jerry Panes</li><li>Mrs. Ma. Joy P. Cuerdo &amp; Mr. Ismael Cuerdo</li><li>Mrs. Grace Basa Fang &amp; Mr. Rogelio Catangay</li><li>Dra. Marianne Lopez &amp; Mr. Ronnie Mortela</li><li>Mrs. Merlina Macanas &amp; Mr. Crescencio Macanas</li><li>Mrs. Angielina Martinez</li><li>Mrs. Melanie Almonares</li><li>Mrs. Mary Ann Duran</li><li>Mrs. Liza Padilla</li><li>Mrs. Yolanda S. Divinagracia</li><li>Mrs. Rona D. Perez</li>
-</ul></div>
-<div class="entourage-panel" id="party" role="tabpanel"><div class="entourage-grid">
-<article class="entourage-card"><h3>Best Man</h3><p>Peter John Lester J. Macanas</p></article><article class="entourage-card"><h3>Maid of Honor</h3><p>Kyla L. Doping</p></article>
-<article class="entourage-card"><h3>Veil</h3><p>Jerry Bazar</p><p>Ma. Concepcion Dichos</p></article><article class="entourage-card"><h3>Candle</h3><p>John Patrick J. Panes</p><p>Hiedeliza Magsino</p></article>
-<article class="entourage-card"><h3>Cord</h3><p>George Pontillas</p><p>Rowena Siscar</p></article><article class="entourage-card"><h3>Groomsmen</h3><p>Gian Carl Doping</p><p>Joshua Polintan</p><p>June Carlo Briones</p><p>Roldan Patriarca</p></article>
-<article class="entourage-card"><h3>Bridesmaids</h3><p>Jeadear Baja</p><p>Alona Derraco</p><p>Cyra Ann Dalida</p><p>Kimberly Mae Panes</p></article>
-<article class="entourage-card"><h3>Bearers</h3><p>Ring: Jesse Adriel B. De Chavez</p><p>Bible: Elijah Lawrence Frago</p><p>Coin: Kenji Dominic B. Ronquillo</p></article>
-<article class="entourage-card"><h3>Flower Girls</h3><p>Niana Katnisse A. Bayanin</p><p>Tahlia Eila P. Mabilangan</p><p>Maxine Louise M. Librea</p></article>
-</div></div></div></section>
+<div class="entourage-panel" id="principal" role="tabpanel"><p class="entourage-note">To stand as witnesses as we exchange our vows</p><div class="sponsor-grid">
+<article class="sponsor-card"><span>Principal Sponsor</span><p>Mrs. Sonia L. Briones</p><i>&amp;</i><p>Mr. Angelito B. Lupac</p></article>
+<article class="sponsor-card"><span>Principal Sponsor</span><p>Mrs. Jesusa Arriola</p><i>&amp;</i><p>Mr. Ranillio M. Arriola</p></article>
+<article class="sponsor-card"><span>Principal Sponsor</span><p>Mrs. Florence Frecia</p><i>&amp;</i><p>Mr. Jonathan Frecia</p></article>
+<article class="sponsor-card solo"><span>Principal Sponsor</span><p>Mrs. Melinda M. Commendador</p></article>
+</div></div>
+<div class="entourage-panel" id="secondary" role="tabpanel"><p class="entourage-note">With love and gratitude to our secondary sponsors</p><div class="sponsor-grid">
+<article class="sponsor-card"><span>Secondary Sponsor</span><p>Mrs. Mila Bumagat</p><i>&amp;</i><p>Mr. Jonathan Bumagat</p></article>
+<article class="sponsor-card"><span>Secondary Sponsor</span><p>Mrs. Ma. Elenita Aprecio</p><i>&amp;</i><p>Mr. Patricio Castro</p></article>
+<article class="sponsor-card"><span>Secondary Sponsor</span><p>Mrs. Minerva Panes</p><i>&amp;</i><p>Mr. Jerry Panes</p></article>
+<article class="sponsor-card"><span>Secondary Sponsor</span><p>Mrs. Ma. Joy P. Cuerdo</p><i>&amp;</i><p>Mr. Ismael Cuerdo</p></article>
+<article class="sponsor-card"><span>Secondary Sponsor</span><p>Mrs. Grace Basa Fang</p><i>&amp;</i><p>Mr. Rogelio Catangay</p></article>
+<article class="sponsor-card"><span>Secondary Sponsor</span><p>Dra. Marianne Lopez</p><i>&amp;</i><p>Mr. Ronnie Mortela</p></article>
+<article class="sponsor-card"><span>Secondary Sponsor</span><p>Mrs. Merlina Macanas</p><i>&amp;</i><p>Mr. Crescencio Macanas</p></article>
+</div><div class="individual-sponsors"><span>Also honoured</span><p>Mrs. Angielina Martinez · Mrs. Melanie Almonares · Mrs. Mary Ann Duran · Mrs. Liza Padilla · Mrs. Yolanda S. Divinagracia · Mrs. Rona D. Perez</p></div></div>
+<div class="entourage-panel" id="party" role="tabpanel"><div class="party-groups">
+<article class="party-card featured"><span class="role-kicker">The couple's right hand</span><h3>Best Man</h3><p>Peter John Lester J. Macanas</p></article>
+<article class="party-card featured"><span class="role-kicker">The bride's right hand</span><h3>Maid of Honor</h3><p>Kyla L. Doping</p></article>
+<article class="party-card"><h3>Veil Sponsors</h3><p>Jerry Bazar</p><p>Ma. Concepcion Dichos</p></article>
+<article class="party-card"><h3>Candle Sponsors</h3><p>John Patrick J. Panes</p><p>Hiedeliza Magsino</p></article>
+<article class="party-card"><h3>Cord Sponsors</h3><p>George Pontillas</p><p>Rowena Siscar</p></article>
+<article class="party-card"><h3>Groomsmen</h3><p>Gian Carl Doping</p><p>Joshua Polintan</p><p>June Carlo Briones</p><p>Roldan Patriarca</p></article>
+<article class="party-card"><h3>Bridesmaids</h3><p>Jeadear Baja</p><p>Alona Derraco</p><p>Cyra Ann Dalida</p><p>Kimberly Mae Panes</p></article>
+<article class="party-card"><h3>Bearers</h3><p><b>Ring</b> · Jesse Adriel B. De Chavez</p><p><b>Bible</b> · Elijah Lawrence Frago</p><p><b>Coin</b> · Kenji Dominic B. Ronquillo</p></article>
+<article class="party-card"><h3>Flower Girls</h3><p>Niana Katnisse A. Bayanin</p><p>Tahlia Eila P. Mabilangan</p><p>Maxine Louise M. Librea</p></article>
+</div></div>
+</div></section>
 
 <section class="band dark center" id="rsvp"><div class="wrap"><p class="eyebrow">Kindly reply</p><h2>Will you join us?</h2><div class="orn">❦</div><p>Kindly reply so we can save you a seat at the table.</p><form class="rsvp" id="rsvpForm"><p class="form-note">✧ <strong>Invitation only</strong> · Please submit one reply per invitation.</p><label for="guestName">Your name</label><input id="guestName" name="name" autocomplete="name" required maxlength="120" placeholder="Full name"><label>Will you be joining us?</label><div class="choice" id="attendance"><button type="button" data-value="Joyfully accepts" aria-pressed="true">✧ Joyfully accepts</button><button type="button" data-value="Regretfully declines" aria-pressed="false">✧ Regretfully declines</button></div><input type="hidden" id="attendanceValue" name="attendance" value="Joyfully accepts"><label for="guestNote">A note for the couple <span class="form-note">(optional)</span></label><textarea id="guestNote" name="note" rows="3" maxlength="1000" placeholder="Wishes, song request, anything at all"></textarea><button class="btn primary" type="submit" style="width:100%;margin-top:1.2rem">Send my reply</button><p class="status" id="rsvpStatus" role="status" aria-live="polite"></p></form></div></section>
 </main>
