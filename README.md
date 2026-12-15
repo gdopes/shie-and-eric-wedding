@@ -18,5 +18,13 @@ The website already points to your deployed Web App URL. The Apps Script must al
 
 If the deployment access setting is not `Anyone`, public guest submissions may be blocked. The Apps Script must be authorized by the spreadsheet owner to write to the destination sheet.
 
-## RSVP behavior note
-The static website sends the RSVP using a `no-cors` browser request to Apps Script. Browsers do not expose the Apps Script response to this page in that mode. Therefore, the on-page message means the browser sent the request; it cannot independently confirm that the row was written. Always verify a test submission in Google Sheets. The Apps Script `doGet` endpoint is a basic health check, not a proof of successful writes.
+## RSVP submission update (explicit confirmation)
+This version uses a hidden iframe POST and an Apps Script HTML response with `postMessage`. It avoids the previous `fetch(..., mode: 'no-cors')` flow and lets the page display success only after the script confirms the spreadsheet append.
+
+After replacing `Code.gs`, deploy a **New version** of the existing Web App. Keep **Execute as: Me** and **Who has access: Anyone**. Then upload the updated website files to GitHub Pages. Test with a clearly marked test name and verify the row in `RSVP Responses`.
+
+The Web App URL is already configured in `index.html`. If the form times out, verify the deployment version/access and Apps Script Executions for errors.
+
+
+## RSVP visual refinement
+The RSVP section has a more formal invitation-card presentation, refined attendance selection cards, improved field styling, and clearer submission states. The Apps Script submission mechanism and endpoint have been retained. Deploy the Apps Script source and website package as described above before testing live submissions.

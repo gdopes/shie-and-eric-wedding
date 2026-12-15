@@ -1,24 +1,20 @@
-/**
- * Shie & Eric wedding RSVP endpoint.
- * This version writes directly to the specified spreadsheet using its ID.
- * Deploy as a Web app: Execute as Me; Who has access: Anyone.
- */
+/** Shie & Eric RSVP endpoint. Deploy as Web App: Execute as Me; access Anyone. */
 const SPREADSHEET_ID = '10oC4nb0VW-igQYVsy74PpMcnxRMnIfkIQls__dtvdoY';
 const SHEET_NAME = 'RSVP Responses';
 const HEADERS = ['Timestamp', 'Guest name', 'Attendance', 'Note'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
+  let token = '';
   try {
-    const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
-    const data = JSON.parse(raw);
-    const name = String(data.name || '').trim().slice(0, 120);
-    const attendance = String(data.attendance || '').trim();
-    const note = String(data.note || '').trim().slice(0, 1000);
+    const p = (e && e.parameter) ? e.parameter : {};
+    token = String(p.token || '').slice(0, 120);
+    const name = String(p.name || '').trim().slice(0, 120);
+    const attendance = String(p.attendance || '').trim();
+    const note = String(p.note || '').trim().slice(0, 1000);
     if (!name || !['Joyfully accepts', 'Regretfully declines'].includes(attendance)) {
-      return json_({ ok: false, error: 'Invalid RSVP fields.' });
+      return resultPage_(token, false, 'Please check your name and attendance selection.');
     }
-
     lock.waitLock(15000);
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     let sheet = ss.getSheetByName(SHEET_NAME);
@@ -31,10 +27,11 @@ function doPost(e) {
       sheet.setFrozenRows(1);
     }
     sheet.appendRow([new Date(), safeCell_(name), attendance, safeCell_(note)]);
-    return json_({ ok: true, saved: true });
+    SpreadsheetApp.flush();
+    return resultPage_(token, true, '');
   } catch (err) {
     console.error(err && err.stack ? err.stack : err);
-    return json_({ ok: false, error: 'Unable to save RSVP. Check spreadsheet access and deployment permissions.' });
+    return resultPage_(token, false, 'We could not save your reply. Please try again or contact the couple.');
   } finally {
     try { if (lock.hasLock()) lock.releaseLock(); } catch (_) {}
   }
@@ -43,18 +40,19 @@ function doPost(e) {
 function doGet() {
   try {
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    return json_({ service: 'Shie & Eric RSVP', status: 'ready', spreadsheet: ss.getName(), responseSheet: SHEET_NAME });
+    return ContentService.createTextOutput(JSON.stringify({service:'Shie & Eric RSVP',status:'ready',spreadsheet:ss.getName(),responseSheet:SHEET_NAME})).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
-    return json_({ service: 'Shie & Eric RSVP', status: 'error', error: 'Cannot open configured spreadsheet. Check its ID and permissions.' });
+    return ContentService.createTextOutput(JSON.stringify({service:'Shie & Eric RSVP',status:'error',error:'Cannot open configured spreadsheet. Check its ID and permissions.'})).setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+function resultPage_(token, ok, message) {
+  const payload = JSON.stringify({type:'wedding-rsvp-result', token:String(token || ''), ok:!!ok, message:String(message || '')}).replace(/</g, '\\u003c');
+  const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><script>window.parent.postMessage(' + payload + ', "*");</script></body></html>';
+  return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function safeCell_(value) {
   const text = String(value == null ? '' : value);
   return /^[=+@\-]/.test(text) ? "'" + text : text;
-}
-
-function json_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
 }
