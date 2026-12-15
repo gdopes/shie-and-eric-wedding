@@ -317,8 +317,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="close" id="closeLightbox" aria-label="Close photo">×</button><button class="prev" id="prevPhoto" aria-label="Previous photo">‹</button><img id="lightboxImage" alt="Engagement photo"><button class="next" id="nextPhoto" aria-label="Next photo">›</button></div>
 <script>
 'use strict';
-// Update this value after deploying the Google Apps Script endpoint.
-const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzObCiLmJXhW1FJIuZSTUTl_sfU3CDJalDrCh1pHCzHxcxaCRt6dG7PLtAjeV-BpV1m/exec';
+// Web3Forms client-side submission. The Access Key is designed to be public.
+const RSVP_ENDPOINT = 'https://api.web3forms.com/submit';
+const RSVP_ACCESS_KEY = '897bdef7-2b57-49f4-b9cf-bd8c07cc053e';
 const WEDDING_DATE = '2027-01-30T13:00:00+08:00';
 const $ = (id) => document.getElementById(id);
 const target = new Date(WEDDING_DATE).getTime();
@@ -344,42 +345,39 @@ $('closeLightbox').addEventListener('click',closePhoto);$('prevPhoto').addEventL
 $('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))closePhoto()});
 document.addEventListener('keydown',e=>{if(!$('lightbox').classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')showPhoto(photoIndex-1);if(e.key==='ArrowRight')showPhoto(photoIndex+1)});
 $('attendance').addEventListener('click',e=>{const button=e.target.closest('button[data-value]');if(!button)return;document.querySelectorAll('#attendance button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$('attendanceValue').value=button.dataset.value});
-// Submit through a hidden iframe so the Apps Script can explicitly report
-// whether the spreadsheet write succeeded, without a cross-origin fetch/CORS read.
-const rsvpFrame=document.createElement('iframe');
-rsvpFrame.name='rsvp-submit-frame';rsvpFrame.title='RSVP submission';rsvpFrame.hidden=true;
-document.body.appendChild(rsvpFrame);
-let rsvpTimer=null;
-window.addEventListener('message',event=>{
-  if(!event.data || event.data.type!=='wedding-rsvp-result') return;
-  if(!window.currentRsvpToken || event.data.token!==window.currentRsvpToken) return;
-  window.clearTimeout(rsvpTimer);window.currentRsvpToken=null;
-  const form=$('rsvpForm'),status=$('rsvpStatus'),submit=form.querySelector('[type="submit"]');
-  submit.disabled=false;submit.querySelector('.submit-label').textContent='Send my reply';
+// Submit directly to Web3Forms using FormData. This keeps guests on this page
+// and allows the site to display success only after the service confirms receipt.
+$('rsvpForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,status=$('rsvpStatus'),submit=form.querySelector('[type="submit"]');
+  const name=$('guestName').value.trim(),attendance=$('attendanceValue').value,note=$('guestNote').value.trim();
   status.classList.remove('error','success');
-  if(event.data.ok){
+  if(!name){$('guestName').focus();status.classList.add('error');status.textContent='Please enter your name.';return}
+  if(!['Joyfully accepts','Regretfully declines'].includes(attendance)){status.classList.add('error');status.textContent='Please select your attendance.';return}
+  submit.disabled=true;status.textContent='Sending your reply…';submit.querySelector('.submit-label').textContent='Sending your reply';
+  try{
+    const data=new FormData();
+    data.append('access_key',RSVP_ACCESS_KEY);
+    data.append('subject','Wedding RSVP | Shie & Eric');
+    data.append('from_name','Shie & Eric Wedding Website');
+    data.append('name',name);
+    data.append('attendance',attendance);
+    data.append('note',note || '(No note provided)');
+    data.append('wedding_date','30 January 2027');
+    const response=await fetch(RSVP_ENDPOINT,{method:'POST',body:data});
+    let result;
+    try{result=await response.json()}catch(_){throw new Error('The RSVP service returned an unreadable response. Please try again.')}
+    if(!response.ok || result.success!==true){throw new Error(result.message || result.body?.message || 'Your reply could not be submitted. Please try again.')}
     status.classList.add('success');
-    status.textContent='Thank you. Your reply has been recorded. If you need to change your response, please contact the couple.';
+    status.textContent='Thank you. Your reply has been received. If you need to change your response, please contact the couple.';
     form.reset();$('attendanceValue').value='Joyfully accepts';
     document.querySelectorAll('#attendance button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0)));
-  }else{
+  }catch(error){
     status.classList.add('error');
-    status.textContent=event.data.message || 'We could not save your reply. Please try again later.';
+    status.textContent=error.message || 'We could not send your reply. Please check your connection and try again.';
+  }finally{
+    submit.disabled=false;submit.querySelector('.submit-label').textContent='Send my reply';
   }
-});
-$('rsvpForm').addEventListener('submit',e=>{
-  e.preventDefault();const form=e.currentTarget,status=$('rsvpStatus'),submit=form.querySelector('[type="submit"]');
-  if(!RSVP_ENDPOINT){status.textContent='RSVP is not connected yet. Please check back soon.';return} if(!/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(window.location.origin)){status.classList.add('error');status.textContent='Please submit your RSVP from the published wedding website.';return}
-  const name=$('guestName').value.trim(),attendance=$('attendanceValue').value,note=$('guestNote').value.trim();
-  if(!name){$('guestName').focus();status.textContent='Please enter your name.';return}
-  if(!['Joyfully accepts','Regretfully declines'].includes(attendance)){status.textContent='Please select your attendance.';return}
-  submit.disabled=true;status.classList.remove('error','success');status.textContent='Sending your reply…';submit.querySelector('.submit-label').textContent='Sending your reply';
-  const token=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
-  window.currentRsvpToken=token;
-  const post=document.createElement('form');post.method='POST';post.action=RSVP_ENDPOINT;post.target=rsvpFrame.name;post.acceptCharset='UTF-8';post.hidden=true;
-  [['name',name],['attendance',attendance],['note',note],['token',token],['origin',window.location.origin]].forEach(([key,value])=>{const input=document.createElement('input');input.type='hidden';input.name=key;input.value=value;post.appendChild(input)});
-  document.body.appendChild(post);post.submit();post.remove();
-  rsvpTimer=window.setTimeout(()=>{if(window.currentRsvpToken!==token)return;window.currentRsvpToken=null;submit.disabled=false;submit.querySelector('.submit-label').textContent='Send my reply';status.classList.add('error');status.textContent='We could not confirm the submission. Please check your connection and try again.';},25000);
 });
 </script>
 </body></html>
