@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shie and Eric//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:shie-eric-wedding-20270130@example.invalid
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=Asia/Manila:20270130T130000
+DTEND;TZID=Asia/Manila:20270130T170000
+SUMMARY:Shie & Eric Wedding
+LOCATION:Our Lady of Peace and Good Voyage and Palazzo Antonio, Lipa City, Batangas, Philippines
+DESCRIPTION:Ceremony at 1:00 PM. Kindly arrive by 12:30 PM. Reception at 4:00 PM.
+END:VEVENT
+END:VCALENDAR
