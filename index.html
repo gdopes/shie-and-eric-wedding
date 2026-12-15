@@ -383,6 +383,43 @@ footer h2{font-size:clamp(2.5rem,5vw,3.4rem)}
 }
 @media(prefers-reduced-motion:reduce){.hero-slides img{transform:none}}
 
+
+/* Gallery masonry correction: prevent uneven image heights from creating blank grid cells. */
+#galleryGrid.gallery{
+  display:block;
+  column-count:2;
+  column-gap:clamp(10px,1.8vw,16px);
+  column-fill:balance;
+}
+#galleryGrid.gallery > button,
+#galleryGrid.gallery > button:first-child{
+  display:inline-block;
+  width:100%;
+  margin:0 0 clamp(10px,1.8vw,16px);
+  padding:0;
+  break-inside:avoid;
+  -webkit-column-break-inside:avoid;
+  page-break-inside:avoid;
+  vertical-align:top;
+  grid-column:auto;
+  grid-row:auto;
+  aspect-ratio:auto;
+}
+#galleryGrid.gallery > button img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+}
+@media(min-width:900px){
+  #galleryGrid.gallery{column-count:3}
+}
+@media(max-width:480px){
+  #galleryGrid.gallery{column-count:2;column-gap:9px}
+  #galleryGrid.gallery > button{margin-bottom:9px}
+}
+
 </style>
 </head>
 <body>
