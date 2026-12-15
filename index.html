@@ -202,10 +202,120 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 @media(prefers-reduced-motion:reduce){.rsvp .choice button,.rsvp .rsvp-submit{transition:none}}
 
+
+
+/* UI/UX refinement pass: stronger hierarchy, responsive behavior, and focus states */
+:root{--content:1120px;--section-space:clamp(4.25rem,8vw,7.25rem)}
+html{scroll-padding-top:88px}
+body{line-height:1.72}
+.wrap{width:min(var(--content),calc(100% - 48px))}
+.band{padding:var(--section-space) 24px}
+.band h2{max-width:850px;margin-inline:auto;letter-spacing:-.018em}
+.band .orn{margin:1.15rem auto 2rem}
+.eyebrow{font-weight:600;letter-spacing:.24em}
+.hero{min-height:min(900px,100svh);min-height:max(680px,100svh);padding:130px 24px 100px}
+.hero-slides img{will-change:opacity}
+.hero:after{background:linear-gradient(180deg,rgba(25,17,11,.36) 0%,rgba(25,17,11,.42) 42%,rgba(25,17,11,.68) 100%)}
+.hero-inner{max-width:720px}
+.hero-identity{margin-bottom:1.35rem}
+.hero-monogram{width:clamp(64px,7.5vw,88px)!important;margin-bottom:.7rem!important}
+.hero-names{width:min(430px,78vw)!important;max-height:132px!important}
+.hero-inner>p:not(.eyebrow){max-width:540px;margin:0 auto 1.7rem;font-size:clamp(.95rem,1.5vw,1.08rem);line-height:1.8;color:#fff8ee}
+.hero .eyebrow{text-shadow:0 2px 10px #000d}
+.hero-actions{gap:.7rem}
+.btn{min-height:48px;padding:.8rem 1.4rem;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.btn:focus-visible,.navlinks a:focus-visible,.entourage-tabs button:focus-visible,.gallery button:focus-visible,.choice button:focus-visible{outline:2px solid #e7c98f;outline-offset:4px}
+.scrollcue{padding:.45rem .8rem;border:1px solid #fff7;border-radius:999px;background:#24181155;backdrop-filter:blur(8px)}
+#countdown{background:linear-gradient(135deg,#34241b,#241811)}
+.countdown{gap:clamp(1.2rem,5vw,4.5rem)}
+.countdown div{min-width:82px}
+.countdown b{font-variant-numeric:tabular-nums}
+.story{max-width:690px;text-align:left}
+.story p{line-height:1.9;color:#eee2d3}
+.story .quote{text-align:center;font-size:clamp(1.45rem,3vw,1.85rem);margin-bottom:1.5rem}
+.gallery{gap:14px}
+.gallery button{border-radius:3px;background:#d7c4a9;box-shadow:0 8px 22px #34241b12}
+.gallery img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s}
+.gallery button:focus-visible{outline-offset:5px}
+.venue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);max-width:960px;margin:0 auto}
+.venue-card{overflow:hidden;text-align:left;background:#fffaf2;border:1px solid #d8c7ad;box-shadow:0 12px 32px #34241b0d}
+.venue-card>img{width:100%;height:clamp(210px,24vw,290px);object-fit:cover}
+.venue-copy{padding:1.45rem clamp(1.1rem,2.5vw,1.8rem) 1.7rem}
+.venue-copy .k,.gift-note .k{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#987447}
+.venue-copy h3{font-size:clamp(1.55rem,2.7vw,2rem);margin:.2rem 0 .6rem}
+.venue-copy p{line-height:1.75}
+.mapl{margin-top:.35rem;font-weight:600}
+.gift-note{max-width:760px;margin:2.5rem auto 0;padding:1.4rem 1.7rem;background:#fffaf2;border:1px solid #d8c7ad}
+.gift-note p:last-child{line-height:1.8}
+.calendar{margin-top:2.6rem}
+.calendar>p:nth-of-type(2){font-size:.95rem}
+.timeline{display:flex;justify-content:center;gap:.6rem 1.6rem;flex-wrap:wrap;list-style:none;padding:1.1rem 0 0;margin:1.5rem auto 0;border-top:1px solid #c2a48366;max-width:850px}
+.timeline li{font-size:.8rem;color:#725b45}
+.swatches{gap:clamp(.7rem,2vw,1.35rem);margin:2rem 0}
+.swatch{display:flex;flex-direction:column;gap:.5rem;min-width:94px;font-size:.72rem;letter-spacing:.02em}
+.dot{width:48px;height:48px;margin:auto;border:1px solid #34241b25;box-shadow:0 3px 10px #34241b12}
+.entourage-tabs{max-width:100%;}
+.entourage-tabs button{min-height:42px}
+.entourage-panel{animation:panelIn .24s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.entourage-card,.sponsor-card,.party-card{border-radius:4px}
+.entourage-card p,.sponsor-card p,.party-card p{line-height:1.65}
+.sponsor-card{min-height:160px}
+.rsvp-section{padding-top:clamp(4.5rem,8vw,7.5rem);padding-bottom:clamp(4.5rem,8vw,7.5rem)}
+.rsvp-lede{line-height:1.8}
+.rsvp-shell{border-radius:3px}
+.rsvp .choice button{border-radius:2px}
+.rsvp .choice button:focus-visible{outline:2px solid #a8844f;outline-offset:3px}
+.rsvp .rsvp-submit{border-radius:2px}
+.rsvp .status{line-height:1.6}
+footer{padding:4rem 20px}
+footer h2{font-size:clamp(2.5rem,5vw,3.4rem)}
+.lightbox{backdrop-filter:blur(8px)}
+.lightbox img{max-width:min(90vw,1200px);border-radius:2px}
+.lightbox button{width:46px;height:46px;border-radius:50%;font-size:1.5rem;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.lightbox button:hover{background:#d9bb85;color:#241811;border-color:#d9bb85}
+.nav{min-height:72px}
+.navbrand{min-width:46px;min-height:46px;display:flex;align-items:center;justify-content:center}
+.navlinks a[aria-current="location"]{background:#d9bb85;color:#34241b}
+.menu{min-height:44px;min-width:48px;border-radius:999px;cursor:pointer;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){
+ .wrap{width:min(100% - 36px,var(--content))}
+ .band{padding:clamp(3.8rem,12vw,5.2rem) 18px}
+ .hero{min-height:780px;min-height:100svh;padding:118px 20px 100px}
+ .nav{min-height:64px;padding:.55rem .8rem}
+ .navlinks{top:calc(100% + 8px);border:1px solid #d9bb8540;box-shadow:0 16px 36px #160e0970}
+ .navlinks a{font-size:.72rem;padding:.8rem .9rem}
+ .countdown div{min-width:64px}
+ .gallery{gap:8px}
+ .venue-grid{grid-template-columns:1fr;max-width:560px}
+ .venue-card>img{height:clamp(210px,58vw,290px)}
+ .timeline{flex-direction:column;align-items:center;gap:.55rem}
+ .swatch{min-width:78px}
+ .dot{width:42px;height:42px}
+ .lightbox{padding:70px 16px}
+ .lightbox .prev{left:12px;top:auto;bottom:14px}
+ .lightbox .next{right:12px;top:auto;bottom:14px}
+ .lightbox .close{right:12px;top:12px}
+}
+@media(max-width:430px){
+ .hero{padding-inline:16px}
+ .hero-inner>p:not(.eyebrow){font-size:.92rem}
+ .hero-actions{width:100%;flex-direction:column;align-items:stretch;max-width:310px;margin:auto}
+ .hero-actions .btn{width:100%}
+ .countdown{gap:.85rem}
+ .countdown div{min-width:58px}
+ .countdown b{font-size:2.35rem}
+ .countdown span{font-size:.58rem;letter-spacing:.13em}
+ .swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center}
+ .swatch{min-width:0;text-align:center;font-size:.66rem}
+ .rsvp-shell{padding:1.2rem 1rem}
+}
+@media(prefers-reduced-motion:reduce){.entourage-panel{animation:none}.gallery img{transition:none}}
+
 </style>
 </head>
 <body>
-<header class="nav" id="siteNav"><a class="navbrand" href="#home" aria-label="Back to top"><img src="assets/monogram.png" alt="Shie and Eric monogram"></a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button><nav class="navlinks" id="navLinks"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">The details</a><a href="#dress">Dress code</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a></nav></header>
+<header class="nav" id="siteNav"><a class="navbrand" href="#home" aria-label="Back to top"><img src="assets/monogram.png" alt="Shie and Eric monogram"></a><button class="menu" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">Menu</button><nav class="navlinks" id="navLinks"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">The details</a><a href="#dress">Dress code</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a></nav></header>
 <main>
 <section class="hero" id="home"><div class="hero-slides" aria-hidden="true"><img src="assets/top-1.webp" alt="" loading="eager"><img src="assets/top-2.webp" alt="" loading="lazy"><img src="assets/top-3.webp" alt="" loading="lazy"><img src="assets/top-4.webp" alt="" loading="lazy"><img src="assets/top-5.webp" alt="" loading="lazy"></div><div class="hero-inner"><div class="hero-identity"><img class="hero-monogram" src="assets/monogram.png" alt="Shie and Eric monogram"><img class="hero-names" src="assets/names.png" alt="Shie and Eric"></div><p class="eyebrow">Together with our families</p><p>Seven years, one long distance, and a question asked at The Ruins. We would love you beside us for what comes next.</p><div class="hero-actions"><a class="btn primary" href="#rsvp">Reply to our invitation</a><a class="btn" href="#story">Read our story</a></div></div><a class="scrollcue" href="#countdown">SCROLL ↓</a></section>
 <section class="band dark center" id="countdown"><div class="wrap"><p class="eyebrow">The countdown</p><h2>Until we say “I do”</h2><div class="orn">❦</div><div class="countdown" aria-live="off"><div><b id="days">--</b><span>Days</span></div><div><b id="hours">--</b><span>Hours</span></div><div><b id="minutes">--</b><span>Minutes</span></div><div><b id="seconds">--</b><span>Seconds</span></div></div></div></section>
@@ -331,19 +441,32 @@ function updateCountdown(){
   $('seconds').textContent = String(Math.floor(remaining % 60000 / 1000)).padStart(2,'0');
 }
 updateCountdown(); window.setInterval(updateCountdown,1000);
-document.querySelector('.entourage-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-panel]');if(!b)return;document.querySelectorAll('.entourage-tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.entourage-panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel))});
+const entourageTabs=[...document.querySelectorAll('.entourage-tabs button[data-panel]')];
+function activateEntourageTab(button,moveFocus=false){
+  entourageTabs.forEach(tab=>{const selected=tab===button;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;});
+  document.querySelectorAll('.entourage-panel').forEach(panel=>{const active=panel.id===button.dataset.panel;panel.classList.toggle('active',active);panel.hidden=!active;});
+  if(moveFocus)button.focus();
+}
+activateEntourageTab(entourageTabs[0]);
+document.querySelector('.entourage-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-panel]');if(b)activateEntourageTab(b)});
+document.querySelector('.entourage-tabs').addEventListener('keydown',e=>{const current=e.target.closest('button[data-panel]');if(!current)return;let i=entourageTabs.indexOf(current);if(e.key==='ArrowRight')i=(i+1)%entourageTabs.length;else if(e.key==='ArrowLeft')i=(i-1+entourageTabs.length)%entourageTabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=entourageTabs.length-1;else return;e.preventDefault();activateEntourageTab(entourageTabs[i],true)});
 const nav = $('siteNav'), navLinks = $('navLinks'), menuBtn = $('menuBtn');
 function updateNav(){nav.classList.toggle('solid',window.scrollY>24)}
 window.addEventListener('scroll',updateNav,{passive:true}); updateNav();
-menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});
-navLinks.addEventListener('click',e=>{if(e.target.closest('a')){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
-const photos=[...$('galleryGrid').querySelectorAll('img')].map(img=>img.src);let photoIndex=0;
-function showPhoto(index){photoIndex=(index+photos.length)%photos.length;$('lightboxImage').src=photos[photoIndex];$('lightbox').classList.add('open');document.body.style.overflow='hidden'}
-function closePhoto(){$('lightbox').classList.remove('open');document.body.style.overflow=''}
-$('galleryGrid').addEventListener('click',e=>{const button=e.target.closest('button[data-index]');if(button)showPhoto(Number(button.dataset.index))});
+function setMenu(open){navLinks.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');}
+menuBtn.addEventListener('click',()=>setMenu(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navLinks.classList.contains('open')){setMenu(false);menuBtn.focus()}});
+const sectionLinks=[...navLinks.querySelectorAll('a[href^="#"]')];
+if('IntersectionObserver' in window){const sectionObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;sectionLinks.forEach(link=>{if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})})},{rootMargin:'-28% 0px -62% 0px'});sectionLinks.forEach(link=>{const section=$(link.hash.slice(1));if(section)sectionObserver.observe(section)})}
+const galleryButtons=[...$('galleryGrid').querySelectorAll('button[data-index]')];
+const photos=galleryButtons.map(button=>button.querySelector('img').src);let photoIndex=0,lastGalleryTrigger=null;
+function showPhoto(index){photoIndex=(index+photos.length)%photos.length;$('lightboxImage').src=photos[photoIndex];$('lightboxImage').alt=`Engagement photo ${photoIndex+1} of ${photos.length}`;$('lightbox').classList.add('open');document.body.style.overflow='hidden';$('closeLightbox').focus()}
+function closePhoto(){$('lightbox').classList.remove('open');document.body.style.overflow='';if(lastGalleryTrigger)lastGalleryTrigger.focus()}
+$('galleryGrid').addEventListener('click',e=>{const button=e.target.closest('button[data-index]');if(button){lastGalleryTrigger=button;showPhoto(Number(button.dataset.index))}});
 $('closeLightbox').addEventListener('click',closePhoto);$('prevPhoto').addEventListener('click',()=>showPhoto(photoIndex-1));$('nextPhoto').addEventListener('click',()=>showPhoto(photoIndex+1));
 $('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))closePhoto()});
-document.addEventListener('keydown',e=>{if(!$('lightbox').classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')showPhoto(photoIndex-1);if(e.key==='ArrowRight')showPhoto(photoIndex+1)});
+document.addEventListener('keydown',e=>{if(!$('lightbox').classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closePhoto()}else if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(photoIndex-1)}else if(e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+1)}});
 $('attendance').addEventListener('click',e=>{const button=e.target.closest('button[data-value]');if(!button)return;document.querySelectorAll('#attendance button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$('attendanceValue').value=button.dataset.value});
 // Submit directly to Web3Forms using FormData. This keeps guests on this page
 // and allows the site to display success only after the service confirms receipt.
