@@ -351,7 +351,7 @@ rsvpFrame.name='rsvp-submit-frame';rsvpFrame.title='RSVP submission';rsvpFrame.h
 document.body.appendChild(rsvpFrame);
 let rsvpTimer=null;
 window.addEventListener('message',event=>{
-  if(event.source!==rsvpFrame.contentWindow || !event.data || event.data.type!=='wedding-rsvp-result') return;
+  if(!event.data || event.data.type!=='wedding-rsvp-result') return;
   if(!window.currentRsvpToken || event.data.token!==window.currentRsvpToken) return;
   window.clearTimeout(rsvpTimer);window.currentRsvpToken=null;
   const form=$('rsvpForm'),status=$('rsvpStatus'),submit=form.querySelector('[type="submit"]');
@@ -369,7 +369,7 @@ window.addEventListener('message',event=>{
 });
 $('rsvpForm').addEventListener('submit',e=>{
   e.preventDefault();const form=e.currentTarget,status=$('rsvpStatus'),submit=form.querySelector('[type="submit"]');
-  if(!RSVP_ENDPOINT){status.textContent='RSVP is not connected yet. Please check back soon.';return}
+  if(!RSVP_ENDPOINT){status.textContent='RSVP is not connected yet. Please check back soon.';return} if(!/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(window.location.origin)){status.classList.add('error');status.textContent='Please submit your RSVP from the published wedding website.';return}
   const name=$('guestName').value.trim(),attendance=$('attendanceValue').value,note=$('guestNote').value.trim();
   if(!name){$('guestName').focus();status.textContent='Please enter your name.';return}
   if(!['Joyfully accepts','Regretfully declines'].includes(attendance)){status.textContent='Please select your attendance.';return}
@@ -377,7 +377,7 @@ $('rsvpForm').addEventListener('submit',e=>{
   const token=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
   window.currentRsvpToken=token;
   const post=document.createElement('form');post.method='POST';post.action=RSVP_ENDPOINT;post.target=rsvpFrame.name;post.acceptCharset='UTF-8';post.hidden=true;
-  [['name',name],['attendance',attendance],['note',note],['token',token]].forEach(([key,value])=>{const input=document.createElement('input');input.type='hidden';input.name=key;input.value=value;post.appendChild(input)});
+  [['name',name],['attendance',attendance],['note',note],['token',token],['origin',window.location.origin]].forEach(([key,value])=>{const input=document.createElement('input');input.type='hidden';input.name=key;input.value=value;post.appendChild(input)});
   document.body.appendChild(post);post.submit();post.remove();
   rsvpTimer=window.setTimeout(()=>{if(window.currentRsvpToken!==token)return;window.currentRsvpToken=null;submit.disabled=false;submit.querySelector('.submit-label').textContent='Send my reply';status.classList.add('error');status.textContent='We could not confirm the submission. Please check your connection and try again.';},25000);
 });
