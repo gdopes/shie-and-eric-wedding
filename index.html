@@ -312,6 +312,77 @@ footer h2{font-size:clamp(2.5rem,5vw,3.4rem)}
 }
 @media(prefers-reduced-motion:reduce){.entourage-panel{animation:none}.gallery img{transition:none}}
 
+
+/* Mobile-first photography and save-the-date refinement */
+.hero{isolation:isolate;min-height:100svh;padding:clamp(7rem,12vh,9rem) 20px clamp(5rem,9vh,7rem)}
+.hero-slides img{object-fit:cover;object-position:center 38%;transform:scale(1.015)}
+.hero-slides img:nth-child(1){object-position:58% 48%}
+.hero-slides img:nth-child(2){object-position:50% 34%}
+.hero-slides img:nth-child(3){object-position:54% 42%}
+.hero-slides img:nth-child(4){object-position:50% 34%}
+.hero-slides img:nth-child(5){object-position:50% 38%}
+.hero:after{background:linear-gradient(180deg,rgba(28,20,14,.25) 0%,rgba(28,20,14,.12) 30%,rgba(28,20,14,.64) 68%,rgba(28,20,14,.76) 100%)}
+.hero-inner{width:min(720px,100%);margin-top:clamp(5rem,15vh,10rem);padding:1.2rem 0 0}
+.hero-identity{display:flex;flex-direction:column;align-items:center;gap:.35rem;margin-bottom:1.1rem}
+.hero-monogram{width:clamp(44px,8vw,68px);max-height:66px;margin:0;opacity:.92}
+.hero-names{width:min(310px,76vw);max-height:90px;margin:0 auto;object-fit:contain}
+.hero .eyebrow{margin:.65rem 0 1rem;font-size:.68rem;letter-spacing:.24em}
+.hero-inner>p:not(.eyebrow){max-width:570px;font-size:clamp(1rem,2.1vw,1.2rem);line-height:1.65;text-shadow:0 2px 14px #0008}
+.hero-actions{width:min(470px,100%);margin:1.5rem auto 0;display:grid;grid-template-columns:1fr;gap:.65rem}
+.hero-actions .btn{width:100%;min-height:54px}
+.scrollcue{bottom:18px;padding:.5rem .85rem;border:1px solid #fff8;border-radius:999px;background:#24181166;backdrop-filter:blur(8px)}
+/* Preserve each photograph's natural framing instead of forcing faces into portrait crops. */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.gallery button,.gallery button:first-child{grid-column:auto;grid-row:auto;aspect-ratio:auto;display:block;width:100%;height:auto;overflow:hidden;background:#e4d6c3}
+.gallery button:first-child{grid-column:1/-1}
+.gallery img{width:100%;height:auto;max-height:none;object-fit:contain;transform:none}
+.gallery button:hover img{transform:scale(1.015)}
+.venue-card>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#e9dece}
+.venue-card:hover>img{transform:none}
+.venue-card{height:100%;display:flex;flex-direction:column}
+.venue-copy{flex:1}
+.event-save{max-width:690px;margin:2.8rem auto 1.2rem;padding:clamp(1.25rem,4vw,2.3rem);border:1px solid #c5ad88;background:linear-gradient(145deg,#fffaf2,#f1e5d2);box-shadow:0 18px 50px #34241b12}
+.save-intro h3{font-size:clamp(2rem,4vw,2.8rem);margin:.1rem 0 .2rem}
+.save-subtitle{margin:.25rem 0 1.4rem;color:#786b5c}
+.event-ticket{display:grid;grid-template-columns:118px 1fr;align-items:center;border:1px solid #cbb99d;background:#fffdf8;text-align:left}
+.event-date{min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#34241b;color:#fff7eb;padding:1rem}
+.event-month,.event-weekday{font-size:.62rem;letter-spacing:.2em}
+.event-date strong{font:4.2rem/.95 var(--serif);font-weight:400;color:#e3c28a;margin:.2rem 0}
+.event-meta{padding:1rem clamp(1rem,3vw,1.6rem)}
+.event-meta p{margin:.25rem 0;color:#756858;font-size:.88rem}
+.event-meta h4{font:1.7rem/1.15 var(--serif);font-weight:500;margin:.25rem 0 .6rem}
+.event-meta .event-year{font-size:.62rem;letter-spacing:.15em;color:#9a7a4c}
+.calendar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0 .65rem}
+.calendar-btn{width:100%;min-height:70px;display:flex;justify-content:flex-start;gap:.85rem;padding:.8rem 1rem;text-align:left;text-transform:none;letter-spacing:0;color:var(--espresso);background:#f4eadb;border:1px solid #c8b18c}
+.calendar-btn.primary{background:#b08d57;color:#241812;border-color:#b08d57}
+.calendar-btn:hover{background:#d9bb85;color:#241812;border-color:#b08d57;transform:translateY(-2px)}
+.calendar-btn b{display:block;font-size:.78rem;letter-spacing:.04em}
+.calendar-btn small{display:block;font-size:.65rem;opacity:.78;margin-top:.2rem}
+.calendar-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border:1px solid currentColor;border-radius:50%;font-size:1.2rem}
+.calendar-hint{font-size:.72rem;color:#786b5c;margin:.7rem 0 0}
+.timeline{max-width:690px;margin:1.5rem auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none}
+.timeline li{padding:1rem .6rem;border-top:1px solid #c5ad88;border-bottom:1px solid #c5ad88;font-size:.8rem;line-height:1.5;color:#6f5c49}
+@media(max-width:600px){
+ .hero{min-height:100svh;padding:6.2rem 20px 5.2rem}
+ .hero-inner{margin-top:clamp(5rem,12vh,8rem)}
+ .hero-slides img:nth-child(1){object-position:62% 48%}
+ .hero-slides img:nth-child(3){object-position:56% 42%}
+ .hero-names{width:min(285px,78vw);max-height:76px}
+ .hero-inner>p:not(.eyebrow){font-size:1rem;max-width:390px}
+ .gallery{gap:9px}
+ .gallery button:first-child{grid-column:1/-1}
+ .venue-card>img{aspect-ratio:4/5}
+ .event-ticket{grid-template-columns:94px 1fr}
+ .event-date{min-height:130px;padding:.7rem}
+ .event-date strong{font-size:3.5rem}
+ .event-meta h4{font-size:1.45rem}
+ .calendar-actions{grid-template-columns:1fr}
+ .calendar-btn{min-height:64px}
+ .timeline{grid-template-columns:1fr;gap:.45rem}
+ .timeline li{padding:.7rem .8rem;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.hero-slides img{transform:none}}
+
 </style>
 </head>
 <body>
@@ -335,7 +406,18 @@ footer h2{font-size:clamp(2.5rem,5vw,3.4rem)}
 <section class="band center" id="details"><div class="wrap"><p class="eyebrow">The details</p><h2>When and where</h2><div class="orn">❦</div><div class="venue-grid">
 <article class="venue-card"><img src="assets/church.webp" alt="Our Lady of Peace and Good Voyage church" loading="lazy"><div class="venue-copy"><p class="k">The ceremony</p><h3>Our Lady of Peace and Good Voyage</h3><p>Saturday, January 30, 2027 · 1:00 PM<br>Kindly arrive by 12:30 PM.</p><a class="mapl" href="https://maps.app.goo.gl/CF8L3bspfh4VEqFW6" target="_blank" rel="noopener noreferrer">View church location ↗</a></div></article>
 <article class="venue-card"><img src="assets/reception.webp" alt="Palazzo Antonio reception venue" loading="lazy"><div class="venue-copy"><p class="k">The reception</p><h3>Palazzo Antonio</h3><p>Tibig, Lipa City, Batangas<br>Welcome remarks and reception at 4:00 PM.</p><a class="mapl" href="https://maps.app.goo.gl/pY6yJtFCxKYMEaug8" target="_blank" rel="noopener noreferrer">View reception location ↗</a></div></article>
-</div><div class="gift-note"><p class="k">A note on gifts</p><p>Your presence is the greatest gift. Should you wish to bless us further, a monetary token is warmly appreciated.</p></div><div class="calendar"><p class="eyebrow">Save the date</p><p>Saturday · 30 January 2027 · 1:00 PM · Philippine time (UTC+8)</p><p><a class="btn primary" href="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&dates=20270130T050000Z%2F20270130T090000Z&ctz=Asia%2FManila&text=Shie+%26+Eric%E2%80%99s+Wedding&details=Ceremony+at+1%3A00+PM+Philippine+time.+Reception+follows+at+4%3A00+PM.&location=Our+Lady+of+Peace+and+Good+Voyage%2C+Batangas" target="_blank" rel="noopener noreferrer">Google Calendar</a> <a class="btn" href="assets/shie-and-eric-wedding.ics" download>Apple / Outlook (.ics)</a></p></div><ol class="timeline"><li>12:30 PM · Guest arrival</li><li>1:00 PM · Wedding ceremony</li><li>4:00 PM · Welcome remarks and reception</li></ol></div></section>
+</div><div class="gift-note"><p class="k">A note on gifts</p><p>Your presence is the greatest gift. Should you wish to bless us further, a monetary token is warmly appreciated.</p></div><div class="calendar event-save">
+<div class="save-intro"><p class="eyebrow">A day to remember</p><h3>Save the date</h3><p class="save-subtitle">We cannot wait to celebrate with you.</p></div>
+<div class="event-ticket">
+<div class="event-date"><span class="event-month">JANUARY</span><strong>30</strong><span class="event-weekday">SATURDAY</span></div>
+<div class="event-meta"><p class="event-year">2027 · PHILIPPINE TIME (UTC+8)</p><h4>Shie &amp; Eric’s Wedding</h4><p>1:00 PM · Ceremony</p><p>4:00 PM · Reception</p></div>
+</div>
+<div class="calendar-actions">
+<a class="btn primary calendar-btn" href="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&dates=20270130T050000Z%2F20270130T090000Z&ctz=Asia%2FManila&text=Shie+%26+Eric%E2%80%99s+Wedding&details=Ceremony+at+1%3A00+PM+Philippine+time.+Reception+follows+at+4%3A00+PM.&location=Our+Lady+of+Peace+and+Good+Voyage%2C+Batangas" target="_blank" rel="noopener noreferrer"><span class="calendar-icon" aria-hidden="true">＋</span><span><b>Add to Google Calendar</b><small>Open your Google Calendar</small></span></a>
+<a class="btn calendar-btn" href="assets/shie-and-eric-wedding.ics" download><span class="calendar-icon" aria-hidden="true">↓</span><span><b>Download calendar file</b><small>Apple Calendar · Outlook · Others</small></span></a>
+</div>
+<p class="calendar-hint">Add the date to your calendar so you can celebrate with us.</p>
+</div><ol class="timeline"><li>12:30 PM · Guest arrival</li><li>1:00 PM · Wedding ceremony</li><li>4:00 PM · Welcome remarks and reception</li></ol></div></section>
 <section class="band cr2 center" id="dress"><div class="wrap dress"><p class="eyebrow">A note on attire</p><h2>Dress code</h2><div class="orn">❦</div><p>Nature-inspired browns. Soft, elegant and effortlessly beautiful. Choose the shade that feels most like you.</p><div class="swatches"><span class="swatch"><i class="dot" style="background:#4A2C2A"></i>Deep Mocha</span><span class="swatch"><i class="dot" style="background:#8C7461"></i>Taupe Brown</span><span class="swatch"><i class="dot" style="background:#B5763A"></i>Caramel</span><span class="swatch"><i class="dot" style="background:#DDCBB6"></i>Warm Beige</span><span class="swatch"><i class="dot" style="background:#F3EDE1"></i>Soft Ivory</span></div><p class="form-note">Kindly leave Soft Ivory and pure white for the bride, and avoid neon or overly bright colours.</p></div></section>
 
 <section class="band dark center entourage-section" id="entourage"><div class="wrap"><p class="eyebrow">With gratitude</p><h2>Our entourage</h2><div class="orn">❦</div>
