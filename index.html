@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#34241b"><meta name="description" content="The wedding invitation of Shie and Eric. Join us as we celebrate our next chapter.">
-<title>Shie &amp; Eric | Wedding Invitation</title>
+<title>Shie &amp; Eric | Wedding Invitation</title><link rel="preload" as="image" href="assets/top-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -39,10 +39,47 @@
 
 @media(max-width:760px){.menu{display:block}.navlinks{display:none;position:absolute;top:100%;left:0;right:0;padding:1rem 1.3rem 1.3rem;background:#34241bf5;flex-direction:column}.navlinks.open{display:flex}.navlinks a{padding:.45rem 0}.grid3{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.gallery button:first-child{grid-column:span 2;grid-row:span 1;aspect-ratio:16/10}.hero{background-position:55% center}.countdown{gap:1.3rem}.countdown div{min-width:65px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Refined navigation, gentle interaction states, and venue photography */
+.nav{padding:1rem clamp(1rem,4vw,3rem);pointer-events:none}
+.nav>*{pointer-events:auto}
+.navbrand{padding:.38rem .85rem .38rem .5rem;border-radius:999px;background:#34241b99;backdrop-filter:blur(12px);border:1px solid #f3e8d833;gap:.45rem}
+.navbrand img:first-child{width:30px;height:32px}
+.navbrand .nav-names{width:100px;height:30px;object-fit:contain;filter:brightness(0) invert(1);opacity:.96}
+.navlinks{padding:.48rem;border-radius:999px;background:#34241b99;backdrop-filter:blur(12px);border:1px solid #f3e8d833;gap:.15rem}
+.navlinks a{padding:.62rem .9rem;border-radius:999px;transition:background .22s,color .22s,transform .22s}
+.navlinks a:hover,.navlinks a:focus-visible{background:#d9bb85;color:#34241b;transform:translateY(-1px);outline:none}
+.nav.solid{background:transparent;box-shadow:none}
+.nav.solid .navbrand,.nav.solid .navlinks{background:#34241bf2;box-shadow:0 8px 28px #24181122}
+.entourage-tabs button{border-radius:999px;transition:background .22s,color .22s,border-color .22s,transform .22s;}
+.entourage-tabs button:hover,.entourage-tabs button:focus-visible{background:#d9bb85;color:#34241b;border-color:#d9bb85;transform:translateY(-2px);outline:none}
+.entourage-tabs button[aria-selected=true]{border-color:#d9bb85;background:#d9bb85;color:#34241b}
+.entourage-card{border-radius:3px;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.entourage-card:hover{transform:translateY(-4px);border-color:#d9bb85;background:#ffffff0a;box-shadow:0 12px 30px #120b0730}
+.entourage-list li{padding:.38rem .55rem;border-radius:3px;transition:background .2s,color .2s}
+.entourage-list li:hover{background:#ffffff0d;color:#f7e6c7}
+.venue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;text-align:left;margin-top:1.2rem}
+.venue-card{overflow:hidden;background:#fffaf2;border:1px solid #c2a48366;transition:transform .25s,box-shadow .25s}
+.venue-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #34241b18}
+.venue-card>img{width:100%;height:clamp(210px,28vw,340px);object-fit:cover;transition:transform .5s}
+.venue-card:hover>img{transform:scale(1.025)}
+.venue-copy{padding:1.35rem 1.5rem 1.55rem}
+.venue-copy h3{font-size:clamp(1.55rem,2.5vw,2rem);margin:.2rem 0 .55rem}
+.venue-copy p{margin:.35rem 0 .8rem}
+.venue-copy .k,.gift-note .k{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.mapl{display:inline-block;text-decoration:none;border-bottom:1px solid #b08d5790;padding-bottom:2px;transition:color .2s,border-color .2s}
+.mapl:hover{color:#34241b;border-color:#34241b}
+.gift-note{max-width:680px;margin:2rem auto 0;padding:1.1rem 1.5rem;border-top:1px solid #c2a48366;border-bottom:1px solid #c2a48366}
+.gift-note p:last-child{margin:0}
+.btn:hover,.choice button:hover{background:#d9bb85;color:#34241b;border-color:#d9bb85}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:760px){.nav{padding:.7rem .8rem}.navlinks{border-radius:16px;left:.8rem;right:.8rem;padding:.75rem;background:#34241bf5}.navlinks a{border-radius:10px;padding:.65rem .8rem}.venue-grid{grid-template-columns:1fr}.venue-card>img{height:230px}}
+@media(prefers-reduced-motion:reduce){.hero-slides img{animation:none}.hero-slides img:first-child{opacity:1}}
+
 </style>
 </head>
 <body>
-<header class="nav" id="siteNav"><a class="navbrand" href="#home"><img src="assets/monogram.webp" alt=""><span class="brand">S &amp; E</span></a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button><nav class="navlinks" id="navLinks"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">The details</a><a href="#dress">Dress code</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a></nav></header>
+<header class="nav" id="siteNav"><a class="navbrand" href="#home"><img src="assets/monogram.webp" alt=""><img class="nav-names" src="assets/names.webp" alt="Shie and Eric"></a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button><nav class="navlinks" id="navLinks"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">The details</a><a href="#dress">Dress code</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a></nav></header>
 <main>
 <section class="hero" id="home"><div class="hero-slides" aria-hidden="true"><img src="assets/top-1.webp" alt="" loading="eager"><img src="assets/top-2.webp" alt="" loading="lazy"><img src="assets/top-3.webp" alt="" loading="lazy"><img src="assets/top-4.webp" alt="" loading="lazy"><img src="assets/top-5.webp" alt="" loading="lazy"></div><div class="hero-inner"><img class="hero-monogram" src="assets/monogram.webp" alt="Shie and Eric monogram"><img class="hero-names" src="assets/names.webp" alt="Shie and Eric"><p class="eyebrow">Together with our families</p><h1>Shie <em>&amp;</em> Eric</h1><p>Seven years, one long distance, and a question asked at The Ruins. We would love you beside us for what comes next.</p><div class="hero-actions"><a class="btn primary" href="#rsvp">Reply to our invitation</a><a class="btn" href="#story">Read our story</a></div></div><a class="scrollcue" href="#countdown">SCROLL ↓</a></section>
 <section class="band dark center" id="countdown"><div class="wrap"><p class="eyebrow">The countdown</p><h2>Until we say “I do”</h2><div class="orn">❦</div><div class="countdown" aria-live="off"><div><b id="days">--</b><span>Days</span></div><div><b id="hours">--</b><span>Hours</span></div><div><b id="minutes">--</b><span>Minutes</span></div><div><b id="seconds">--</b><span>Seconds</span></div></div></div></section>
@@ -59,11 +96,10 @@
 <button data-index="8" aria-label="Open engagement photo 9"><img src="assets/photo-09.webp" alt="Shie and Eric in the garden" loading="lazy"></button>
 <button data-index="9" aria-label="Open engagement photo 10"><img src="assets/photo-10.webp" alt="Shie and Eric sharing a smile" loading="lazy"></button>
 </div></div></section>
-<section class="band center" id="details"><div class="wrap"><p class="eyebrow">The details</p><h2>When and where</h2><div class="orn">❦</div><div class="grid3">
-<article class="card"><p class="k">The ceremony</p><p class="v">Our Lady of Peace and Good Voyage</p><p>Ceremony begins at 1:00 PM. Kindly arrive by 12:30 PM.</p><a class="mapl" href="https://maps.app.goo.gl/CF8L3bspfh4VEqFW6" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></article>
-<article class="card"><p class="k">The reception</p><p class="v">Palazzo Antonio</p><p>Tibig, Lipa City, Batangas<br>Welcome remarks and reception at 4:00 PM.</p><a class="mapl" href="https://maps.app.goo.gl/pY6yJtFCxKYMEaug8" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></article>
-<article class="card"><p class="k">Gift guide</p><p class="v">Your presence</p><p>There is no better gift than the honour of your presence. Should you wish to bless us further, a monetary token is warmly appreciated.</p></article>
-</div><div class="calendar"><p class="eyebrow">Save the date</p><p>Saturday · 30 January 2027 · 1:00 PM · Philippine time (UTC+8)</p><p><a class="btn primary" href="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&dates=20270130T050000Z%2F20270130T090000Z&ctz=Asia%2FManila&text=Shie+%26+Eric%E2%80%99s+Wedding&details=Ceremony+at+1%3A00+PM+Philippine+time.+Reception+follows+at+4%3A00+PM.&location=Our+Lady+of+Peace+and+Good+Voyage%2C+Batangas" target="_blank" rel="noopener noreferrer">Google Calendar</a> <a class="btn" href="assets/shie-and-eric-wedding.ics" download>Apple / Outlook (.ics)</a></p></div><ol class="timeline"><li>12:30 PM · Guest arrival</li><li>1:00 PM · Wedding ceremony</li><li>4:00 PM · Welcome remarks and reception</li></ol></div></section>
+<section class="band center" id="details"><div class="wrap"><p class="eyebrow">The details</p><h2>When and where</h2><div class="orn">❦</div><div class="venue-grid">
+<article class="venue-card"><img src="assets/church.webp" alt="Our Lady of Peace and Good Voyage church" loading="lazy"><div class="venue-copy"><p class="k">The ceremony</p><h3>Our Lady of Peace and Good Voyage</h3><p>Saturday, January 30, 2027 · 1:00 PM<br>Kindly arrive by 12:30 PM.</p><a class="mapl" href="https://maps.app.goo.gl/CF8L3bspfh4VEqFW6" target="_blank" rel="noopener noreferrer">View church location ↗</a></div></article>
+<article class="venue-card"><img src="assets/reception.webp" alt="Palazzo Antonio reception venue" loading="lazy"><div class="venue-copy"><p class="k">The reception</p><h3>Palazzo Antonio</h3><p>Tibig, Lipa City, Batangas<br>Welcome remarks and reception at 4:00 PM.</p><a class="mapl" href="https://maps.app.goo.gl/pY6yJtFCxKYMEaug8" target="_blank" rel="noopener noreferrer">View reception location ↗</a></div></article>
+</div><div class="gift-note"><p class="k">A note on gifts</p><p>Your presence is the greatest gift. Should you wish to bless us further, a monetary token is warmly appreciated.</p></div><div class="calendar"><p class="eyebrow">Save the date</p><p>Saturday · 30 January 2027 · 1:00 PM · Philippine time (UTC+8)</p><p><a class="btn primary" href="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&dates=20270130T050000Z%2F20270130T090000Z&ctz=Asia%2FManila&text=Shie+%26+Eric%E2%80%99s+Wedding&details=Ceremony+at+1%3A00+PM+Philippine+time.+Reception+follows+at+4%3A00+PM.&location=Our+Lady+of+Peace+and+Good+Voyage%2C+Batangas" target="_blank" rel="noopener noreferrer">Google Calendar</a> <a class="btn" href="assets/shie-and-eric-wedding.ics" download>Apple / Outlook (.ics)</a></p></div><ol class="timeline"><li>12:30 PM · Guest arrival</li><li>1:00 PM · Wedding ceremony</li><li>4:00 PM · Welcome remarks and reception</li></ol></div></section>
 <section class="band cr2 center" id="dress"><div class="wrap dress"><p class="eyebrow">A note on attire</p><h2>Dress code</h2><div class="orn">❦</div><p>Nature-inspired browns. Soft, elegant and effortlessly beautiful. Choose the shade that feels most like you.</p><div class="swatches"><span class="swatch"><i class="dot" style="background:#4A2C2A"></i>Deep Mocha</span><span class="swatch"><i class="dot" style="background:#8C7461"></i>Taupe Brown</span><span class="swatch"><i class="dot" style="background:#B5763A"></i>Caramel</span><span class="swatch"><i class="dot" style="background:#DDCBB6"></i>Warm Beige</span><span class="swatch"><i class="dot" style="background:#F3EDE1"></i>Soft Ivory</span></div><p class="form-note">Kindly leave Soft Ivory and pure white for the bride, and avoid neon or overly bright colours.</p></div></section>
 
 <section class="band dark center" id="entourage"><div class="wrap"><p class="eyebrow">With gratitude</p><h2>Our entourage</h2><div class="orn">❦</div>
