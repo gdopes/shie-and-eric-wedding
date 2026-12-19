@@ -771,6 +771,59 @@ h1,h2,h3,.countdown b,.story .quote,.card .v,.event-date strong,.event-meta h4,
   }
 }
 
+
+/* Floating wedding music control */
+.music-player{
+  position:fixed;
+  right:clamp(14px,3vw,30px);
+  bottom:clamp(14px,3vw,26px);
+  z-index:30;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:8px 15px 8px 8px;
+  border:1px solid rgba(217,187,133,.58);
+  border-radius:999px;
+  background:rgba(52,36,27,.94);
+  color:#f8f2e7;
+  box-shadow:0 8px 28px rgba(28,18,12,.22);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.music-toggle{
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(217,187,133,.75);
+  border-radius:50%;
+  background:transparent;
+  color:#f0d6a6;
+  cursor:pointer;
+  transition:background .2s ease,transform .2s ease;
+}
+.music-toggle:hover{background:rgba(217,187,133,.13);transform:scale(1.04)}
+.music-toggle:focus-visible{outline:2px solid #f0d6a6;outline-offset:3px}
+.music-icon{font-size:13px;line-height:1}
+.music-label{
+  font:500 .65rem/1.2 var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.music-player.is-playing .music-icon{animation:musicPulse 1.15s ease-in-out infinite}
+@keyframes musicPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.65}}
+@media(max-width:480px){
+  .music-player{right:12px;bottom:12px;gap:8px;padding:6px 11px 6px 6px}
+  .music-toggle{width:36px;height:36px;flex-basis:36px}
+  .music-label{font-size:.59rem;letter-spacing:.09em}
+}
+@media(prefers-reduced-motion:reduce){
+  .music-player.is-playing .music-icon{animation:none}
+  .music-toggle{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -900,6 +953,19 @@ h1,h2,h3,.countdown b,.story .quote,.card .v,.event-date strong,.event-meta h4,
 </main>
 <footer><p class="eyebrow">With love</p><h2>Shie &amp; Eric</h2><p>January 30, 2027 · Lipa City, Batangas</p><p>We cannot wait to celebrate with you.</p></footer>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="close" id="closeLightbox" aria-label="Close photo">×</button><button class="prev" id="prevPhoto" aria-label="Previous photo">‹</button><img id="lightboxImage" alt="Engagement photo"><button class="next" id="nextPhoto" aria-label="Next photo">›</button></div>
+
+<!-- Background music player -->
+<audio id="weddingMusic" preload="none" loop>
+  <source src="assets/enchanted-joseph-william-morgan.m4a" type="audio/mp4">
+</audio>
+<div class="music-player" id="musicPlayer">
+  <button class="music-toggle" id="musicToggle" type="button"
+          aria-label="Play wedding music" aria-pressed="false">
+    <span class="music-icon" id="musicIcon" aria-hidden="true">▶</span>
+  </button>
+  <span class="music-label" id="musicLabel">Play our song</span>
+</div>
+
 <script>
 'use strict';
 // Web3Forms client-side submission. The Access Key is designed to be public.
@@ -977,5 +1043,36 @@ $('rsvpForm').addEventListener('submit', async e=>{
     submit.disabled=false;submit.querySelector('.submit-label').textContent='Send my reply';
   }
 });
+
+// Background music: playback begins only after the guest presses Play.
+const weddingMusic = $('weddingMusic');
+const musicPlayer = $('musicPlayer');
+const musicToggle = $('musicToggle');
+const musicIcon = $('musicIcon');
+const musicLabel = $('musicLabel');
+
+function updateMusicControl(playing){
+  musicPlayer.classList.toggle('is-playing', playing);
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.setAttribute('aria-label', playing ? 'Pause wedding music' : 'Play wedding music');
+  musicIcon.textContent = playing ? 'Ⅱ' : '▶';
+  musicLabel.textContent = playing ? 'Now playing' : 'Play our song';
+}
+musicToggle.addEventListener('click', async () => {
+  if (!weddingMusic.paused) {
+    weddingMusic.pause();
+    return;
+  }
+  try {
+    await weddingMusic.play();
+  } catch (error) {
+    musicLabel.textContent = 'Tap to try again';
+    musicToggle.setAttribute('aria-label', 'Try playing wedding music again');
+  }
+});
+weddingMusic.addEventListener('play', () => updateMusicControl(true));
+weddingMusic.addEventListener('pause', () => updateMusicControl(false));
+weddingMusic.addEventListener('ended', () => updateMusicControl(false));
+
 </script>
 </body></html>
